@@ -10,19 +10,45 @@
   -moz-osx-font-smoothing: grayscale;
 
   --bg-page: #f5f1e8;
+  --bg-page-end: #f2efe7;
   --bg-panel: rgba(255, 255, 255, 0.72);
+  --bg-panel-solid: rgba(255, 255, 255, 0.9);
   --bg-panel-strong: #fffdf8;
   --bg-sidebar: #17324d;
+  --bg-sidebar-hover: rgba(255, 255, 255, 0.08);
   --text-main: #14213d;
   --text-soft: #5f6d7a;
   --text-inverse: #f8fafc;
+  --text-inverse-soft: rgba(248, 250, 252, 0.72);
   --line: rgba(20, 33, 61, 0.1);
+  --line-strong: rgba(20, 33, 61, 0.15);
   --shadow-soft: 0 20px 45px rgba(71, 85, 105, 0.12);
   --accent: #ef8354;
   --accent-soft: #ffd166;
   --success: #2a9d8f;
   --warning: #f4a261;
   --danger: #d1495b;
+  --border-accent: rgba(255, 209, 102, 0.38);
+
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0f172a;
+  --bg-page-end: #1e293b;
+  --bg-panel: rgba(30, 41, 59, 0.8);
+  --bg-panel-solid: rgba(30, 41, 59, 0.95);
+  --bg-panel-strong: #1e293b;
+  --bg-sidebar: #0c1425;
+  --bg-sidebar-hover: rgba(255, 255, 255, 0.06);
+  --text-main: #f1f5f9;
+  --text-soft: #94a3b8;
+  --text-inverse: #f8fafc;
+  --text-inverse-soft: rgba(248, 250, 252, 0.58);
+  --line: rgba(241, 245, 249, 0.08);
+  --line-strong: rgba(241, 245, 249, 0.12);
+  --shadow-soft: 0 20px 45px rgba(0, 0, 0, 0.3);
+  --border-accent: rgba(255, 209, 102, 0.25);
 }
 
 * {
@@ -38,7 +64,11 @@ body {
   min-width: 320px;
   min-height: 100vh;
   color: var(--text-main);
-  background: var(--bg-page);
+  background: linear-gradient(180deg, var(--bg-page) 0%, var(--bg-page-end) 100%);
+}
+
+body[data-theme="dark"] {
+  background: linear-gradient(180deg, var(--bg-page) 0%, var(--bg-page-end) 100%);
 }
 
 button,
@@ -86,6 +116,7 @@ h3 {
   background:
     linear-gradient(180deg, rgba(255, 209, 102, 0.1), transparent 28%),
     var(--bg-sidebar);
+  overflow-y: auto;
 }
 
 .sidebar-brand {
@@ -105,6 +136,10 @@ h3 {
   background: linear-gradient(135deg, #ffd166, #ef8354);
 }
 
+[data-theme="dark"] .sidebar-brand__badge {
+  color: #0f172a;
+}
+
 .sidebar-brand__title {
   font-size: 1rem;
   font-weight: 700;
@@ -112,7 +147,7 @@ h3 {
 
 .sidebar-brand__caption {
   margin-top: 0.2rem;
-  color: rgba(248, 250, 252, 0.72);
+  color: var(--text-inverse-soft);
   font-size: 0.88rem;
 }
 
@@ -135,6 +170,10 @@ h3 {
     background 0.2s ease;
 }
 
+[data-theme="dark"] .sidebar-link {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
 .sidebar-link small {
   color: rgba(248, 250, 252, 0.58);
   font-size: 0.76rem;
@@ -143,8 +182,18 @@ h3 {
 .sidebar-link:hover,
 .sidebar-link.is-active {
   transform: translateX(4px);
-  border-color: rgba(255, 209, 102, 0.38);
-  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-accent);
+  background: var(--bg-sidebar-hover);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .sidebar-footer {
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .app-content {
@@ -164,6 +213,12 @@ h3 {
   background: var(--bg-panel);
   box-shadow: var(--shadow-soft);
   backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] .hero-card,
+[data-theme="dark"] .panel,
+[data-theme="dark"] .summary-card {
+  border-color: var(--line-strong);
 }
 
 .hero-card {
@@ -214,6 +269,7 @@ h3 {
   padding: 0.85rem 1.15rem;
   border-radius: 999px;
   font-weight: 700;
+  transition: all 0.2s ease;
 }
 
 .button--primary {
@@ -225,6 +281,10 @@ h3 {
   color: var(--text-main);
   background: rgba(255, 255, 255, 0.6);
   border: 1px solid var(--line);
+}
+
+[data-theme="dark"] .button--ghost {
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .summary-grid,
@@ -271,7 +331,7 @@ h3 {
 }
 
 .summary-card--warning .summary-card__value {
-  color: #b86a1c;
+  color: var(--warning);
 }
 
 .panel {
@@ -281,6 +341,12 @@ h3 {
 .panel--accent {
   background:
     radial-gradient(circle at top right, rgba(255, 209, 102, 0.28), transparent 30%),
+    var(--bg-panel-strong);
+}
+
+[data-theme="dark"] .panel--accent {
+  background:
+    linear-gradient(135deg, rgba(239, 131, 84, 0.08), transparent),
     var(--bg-panel-strong);
 }
 
@@ -310,6 +376,10 @@ h3 {
   overflow: hidden;
   border-radius: 999px;
   background: rgba(20, 33, 61, 0.08);
+}
+
+[data-theme="dark"] .progress-track {
+  background: rgba(241, 245, 249, 0.1);
 }
 
 .progress-bar {

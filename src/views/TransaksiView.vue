@@ -3,17 +3,18 @@ import { ref, computed } from 'vue'
 import { formatCurrency } from '../utils/currency'
 import { allTransactions } from '../data/dashboard'
 
+const transactions = ref([...allTransactions])
 const filterType = ref('all')
 const filterCategory = ref('all')
 const searchQuery = ref('')
 
 const categories = computed(() => {
-  const cats = new Set(allTransactions.map(t => t.category))
-  return ['all', ...cats]
+  const cats = new Set(transactions.value.map(t => t.category))
+  return ['all', ...cats].sort((a, b) => a === 'all' ? -1 : b === 'all' ? 1 : a.localeCompare(b))
 })
 
 const filteredTransactions = computed(() => {
-  return allTransactions.filter(t => {
+  return transactions.value.filter(t => {
     const matchType = filterType.value === 'all' || t.type === filterType.value
     const matchCategory = filterCategory.value === 'all' || t.category === filterCategory.value
     const matchSearch = t.title.toLowerCase().includes(searchQuery.value.toLowerCase())
@@ -35,10 +36,6 @@ const totalExpense = computed(() =>
 
 const setFilter = (type) => {
   filterType.value = type
-}
-
-const setCategory = (cat) => {
-  filterCategory.value = cat
 }
 </script>
 
@@ -123,7 +120,12 @@ const setCategory = (cat) => {
       <div v-else class="transaction-list">
         <article v-for="item in filteredTransactions" :key="item.id" class="transaction-item">
           <div class="transaction-icon" :class="item.type === 'income' ? 'transaction-icon--income' : 'transaction-icon--expense'">
-            <span>{{ item.type === 'income' ? '+' : '-' }}</span>
+            <svg v-if="item.type === 'income'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 19V5M5 12l7-7 7 7"/>
+            </svg>
+            <svg v-else width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
           </div>
           <div class="transaction-info">
             <h3>{{ item.title }}</h3>
@@ -143,10 +145,6 @@ const setCategory = (cat) => {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-}
-
-.page-header {
-  margin-bottom: 0.5rem;
 }
 
 .page-header h1 {
@@ -304,8 +302,6 @@ const setCategory = (cat) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 1.1rem;
   flex-shrink: 0;
 }
 

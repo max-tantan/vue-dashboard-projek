@@ -1,5 +1,6 @@
 <script setup>
 import { useRoute } from 'vue-router'
+import ThemeToggle from './ThemeToggle.vue'
 
 defineProps({
   items: {
@@ -48,5 +49,21 @@ const isActive = (item) => {
         <small>{{ item.caption }}</small>
       </RouterLink>
     </nav>
+
+    <div class="sidebar-footer">
+      <ThemeToggle />
+    </div>
   </aside>
 </template>
+
+<style scoped>
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .sidebar-footer {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+</style>

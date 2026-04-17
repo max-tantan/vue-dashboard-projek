@@ -21,7 +21,7 @@ defineProps({
 
     <div class="hero-card__actions">
       <button type="button" class="button button--ghost">Export ringkasan</button>
-      <button type="button" class="button button--primary">Tambah transaksi</button>
+      <slot name="actions" />
     </div>
   </header>
 </template>

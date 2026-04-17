@@ -1,9 +1,13 @@
 <script setup>
+import { ref, computed } from 'vue'
 import AppHeader from '../components/AppHeader.vue'
+import AppHeaderAction from '../components/AppHeaderAction.vue'
 import BudgetCategoryList from '../components/BudgetCategoryList.vue'
 import FlowChart from '../components/FlowChart.vue'
 import GoalsPanel from '../components/GoalsPanel.vue'
+import Modal from '../components/Modal.vue'
 import SummaryCard from '../components/SummaryCard.vue'
+import TransactionForm from '../components/TransactionForm.vue'
 import TransactionList from '../components/TransactionList.vue'
 import {
   budgetCategories,
@@ -12,6 +16,18 @@ import {
   recentTransactions,
   summaryCards,
 } from '../data/dashboard'
+
+const transactions = ref([...recentTransactions])
+const showModal = ref(false)
+
+const handleAddTransaction = (formData) => {
+  const newTransaction = {
+    id: Date.now(),
+    ...formData,
+  }
+  transactions.value = [newTransaction, ...transactions.value]
+  showModal.value = false
+}
 </script>
 
 <template>
@@ -19,7 +35,11 @@ import {
     <AppHeader
       :title="`Halo, ${dashboardSummary.owner}`"
       :description="`Pantau arus kas pribadi, anggaran, dan progres target tabungan untuk ${dashboardSummary.monthLabel}.`"
-    />
+    >
+      <template #actions>
+        <AppHeaderAction @click="showModal = true" />
+      </template>
+    </AppHeader>
 
     <section class="summary-grid">
       <SummaryCard
@@ -46,7 +66,11 @@ import {
 
     <section class="content-grid">
       <BudgetCategoryList :items="budgetCategories" />
-      <TransactionList :items="recentTransactions" />
+      <TransactionList :items="transactions" />
     </section>
+
+    <Modal :show="showModal" title="Tambah Transaksi" @close="showModal = false">
+      <TransactionForm @submit="handleAddTransaction" @cancel="showModal = false" />
+    </Modal>
   </div>
 </template>
